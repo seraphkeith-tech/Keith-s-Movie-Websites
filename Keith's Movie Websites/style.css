@@ -1,0 +1,282 @@
+/* --- Global Variables & Reset --- */
+:root {
+    --bg-color: #0b0b0c; /* Deeper, richer black */
+    --primary-color: #d4af37; /* Camelot Premium Gold */
+    --primary-hover: #f1c40f;
+    --text-light: #ffffff;
+    --text-muted: #aaaaaa;
+    --font-main: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+/* --- Navigation Bar --- */
+.nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    z-index: 100;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Slick Glassmorphism effect applied via JS on scroll */
+.nav.nav__black {
+    background-color: rgba(11, 11, 12, 0.85);
+    backdrop-filter: blur(10px); /* Blurs the background behind the nav */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.nav__logo {
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    transition: color 0.3s;
+}
+
+.nav__logo:hover {
+    color: var(--primary-hover);
+}
+
+.nav__avatar {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    cursor: pointer;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    transition: border 0.3s;
+}
+
+.nav__avatar:hover {
+    border: 2px solid var(--primary-color);
+}
+
+/* --- Hero / Banner Section --- */
+.banner {
+    color: var(--text-light);
+    object-fit: contain;
+    height: 80vh; /* Takes up 80% of the viewport height */
+    min-height: 500px;
+    background-size: cover;
+    background-position: center top;
+    position: relative;
+}
+
+.banner__contents {
+    margin-left: 40px;
+    padding-top: 25vh;
+    height: 100%;
+}
+
+.banner__title {
+    font-size: 4rem;
+    font-weight: 800;
+    padding-bottom: 0.5rem;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+.banner__description {
+    width: 45rem;
+    line-height: 1.5;
+    padding-top: 1rem;
+    font-size: 1.1rem;
+    max-width: 500px;
+    height: 80px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+    font-weight: 300;
+}
+
+/* Slick Buttons */
+.banner__buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.banner__button {
+    cursor: pointer;
+    outline: none;
+    border: none;
+    font-weight: 600;
+    font-family: var(--font-main);
+    border-radius: 5px;
+    padding: 0.8rem 2.5rem;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.banner__button--primary {
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+.banner__button--primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+}
+
+.banner__button--secondary {
+    background-color: rgba(51, 51, 51, 0.6);
+    color: var(--text-light);
+    backdrop-filter: blur(5px);
+}
+
+.banner__button--secondary:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Gradient effect at the bottom of the banner */
+.banner--fadeBottom {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 15rem;
+    background-image: linear-gradient(180deg, transparent, rgba(11, 11, 12, 0.8), var(--bg-color));
+}
+
+/* --- Movie Rows Section --- */
+.row {
+    margin-left: 40px;
+    margin-bottom: 30px;
+}
+
+.row__title {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-light);
+    letter-spacing: 1px;
+}
+
+.row__posters {
+    display: flex;
+    overflow-y: hidden;
+    overflow-x: scroll;
+    padding: 20px 0 40px 0; /* Extra bottom padding for hover shadows */
+    scroll-behavior: smooth;
+}
+
+.row__posters::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for a clean look */
+}
+
+.row__poster {
+    width: 100%;
+    object-fit: cover;
+    max-height: 180px;
+    margin-right: 15px;
+    border-radius: 8px;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s;
+    cursor: pointer;
+}
+
+/* Slick Hover effect: Scale up and add soft shadow */
+.row__poster:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
+    z-index: 10; /* Bring poster to front on hover */
+}
+
+.row__posterLarge {
+    max-height: 280px;
+}
+
+.row__posterLarge:hover {
+    transform: scale(1.12) translateY(-5px);
+}
+
+/* --- Footer --- */
+.footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 20px;
+    border-top: 1px solid #333;
+}
+
+.footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.footer a:hover {
+    color: var(--primary-hover);
+}
+
+/* ========================================= */
+/* --- @MEDIA QUERIES (RESPONSIVE DESIGN) --- */
+/* ========================================= */
+
+/* Tablets and smaller laptops */
+@media screen and (max-width: 1024px) {
+    .banner__title { font-size: 3rem; }
+    .banner__description { width: 80%; font-size: 1rem; }
+    .row__poster { max-height: 150px; }
+    .row__posterLarge { max-height: 240px; }
+}
+
+/* Mobile Phones */
+@media screen and (max-width: 768px) {
+    .nav { padding: 15px 20px; }
+    .nav__logo { font-size: 1.5rem; }
+    .nav__avatar { width: 35px; height: 35px; }
+
+    .banner { height: 60vh; min-height: 400px; }
+    .banner__contents { margin-left: 20px; padding-top: 20vh; }
+    .banner__title { font-size: 2.2rem; }
+   
+    .banner__description {
+        width: 95%;
+        font-size: 0.9rem;
+        max-width: 100%;
+        height: auto;
+        padding-bottom: 20px;
+    }
+
+    .banner__buttons { gap: 10px; }
+    .banner__button { padding: 0.6rem 1.5rem; font-size: 0.9rem; }
+
+    .row { margin-left: 20px; }
+    .row__title { font-size: 1.2rem; }
+    .row__poster { max-height: 120px; margin-right: 10px; }
+    .row__posterLarge { max-height: 180px; }
+   
+    /* Reduce hover scale slightly on mobile to avoid screen overflow */
+    .row__poster:hover { transform: scale(1.05); }
+    .row__posterLarge:hover { transform: scale(1.05); }
+}
+
+/* Extremely Small Phones (e.g. iPhone SE) */
+@media screen and (max-width: 480px) {
+    .banner__title { font-size: 1.8rem; }
+    .banner__button { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+    .row__poster { max-height: 100px; }
+    .row__posterLarge { max-height: 150px; }
+} 
